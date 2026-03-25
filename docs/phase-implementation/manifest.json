@@ -1,0 +1,50 @@
+{
+  "project": "travel-points-ai-agent",
+  "sourceOfTruth": "docs/context.md",
+  "agentPlaybook": ".agent/README.md",
+  "stretchGoalsDefault": false,
+  "phases": [
+    {
+      "id": "phase-01",
+      "file": "docs/phase-implementation/phase-01-setup.md",
+      "title": "Setup: Next.js, deps, repo infra",
+      "commitSubject": "setup: init Next.js project with deps and repo infra",
+      "dependsOn": []
+    },
+    {
+      "id": "phase-02",
+      "file": "docs/phase-implementation/phase-02-calculator-search.md",
+      "title": "Calculator + Tavily web search tools",
+      "commitSubject": "feat: add calculator and web search tools",
+      "dependsOn": ["phase-01"]
+    },
+    {
+      "id": "phase-03",
+      "file": "docs/phase-implementation/phase-03-react-agent.md",
+      "title": "ReAct agent + memory (calculator + search)",
+      "commitSubject": "feat: wire tools into ReAct agent with memory",
+      "dependsOn": ["phase-02"]
+    },
+    {
+      "id": "phase-04",
+      "file": "docs/phase-implementation/phase-04-chat-ui.md",
+      "title": "Chat UI + API route",
+      "commitSubject": "feat: add Next.js chat UI",
+      "dependsOn": ["phase-03"]
+    },
+    {
+      "id": "phase-05",
+      "file": "docs/phase-implementation/phase-05-rag.md",
+      "title": "RAG: 5 docs, local embeddings, MemoryVectorStore",
+      "commitSubject": "feat: add RAG tool with 5 travel points docs",
+      "dependsOn": ["phase-04"]
+    },
+    {
+      "id": "phase-06",
+      "file": "docs/phase-implementation/phase-06-polish.md",
+      "title": "Polish: logging, PRD, ROADMAP, README",
+      "commitSubject": "polish: structured logging, README, cleanup",
+      "dependsOn": ["phase-05"]
+    }
+  ]
+}
