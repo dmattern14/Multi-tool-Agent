@@ -1,19 +1,30 @@
+const MAX_RESULT_LENGTH = 500;
+
 export interface ToolLogEntry {
   timestamp: string;
   tool: string;
   input: string;
   result: string;
-  sources?: string[];
+  sources: string[];
 }
 
-/**
- * Logs a structured tool-call entry to stdout.
- * Full structured logging is implemented in phase 6.
- */
-export function logToolCall(entry: Omit<ToolLogEntry, "timestamp">): void {
+function truncate(text: string): string {
+  if (text.length <= MAX_RESULT_LENGTH) return text;
+  return text.slice(0, MAX_RESULT_LENGTH) + `… [truncated ${text.length - MAX_RESULT_LENGTH} chars]`;
+}
+
+export function logToolCall(entry: {
+  tool: string;
+  input: string;
+  result: string;
+  sources?: string[];
+}): void {
   const record: ToolLogEntry = {
     timestamp: new Date().toISOString(),
-    ...entry,
+    tool: entry.tool,
+    input: entry.input,
+    result: truncate(entry.result),
+    sources: entry.sources ?? [],
   };
   console.log(JSON.stringify(record));
 }

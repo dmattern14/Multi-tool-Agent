@@ -1,16 +1,95 @@
 # Travel Points AI Agent
 
-Multi-tool ReAct chatbot (LangChain.js + Next.js) for travel credit card points and miles.
+A multi-tool AI chatbot that helps you maximize credit card points and miles for travel. It uses the **ReAct pattern** (Reason + Act loop) to choose between three tools — a math calculator, live web search, and a RAG knowledge base — to answer questions like "What's the best way to use 80,000 Chase points for Europe?" or "Are there any transfer bonuses right now?"
 
-**Requirements and architecture:** see [`docs/context.md`](docs/context.md).
+Built with **LangChain.js**, **Next.js 15** (App Router), and **Anthropic Claude**.
 
-**Prerequisites:** Node.js 18+.
+---
 
-Setup and run instructions will be finalized in phase 6. For development after clone:
+## Prerequisites
+
+- **Node.js v18–v22** (v23 is not yet supported by Next.js 15)
+- An **Anthropic API key** — [console.anthropic.com](https://console.anthropic.com)
+- A **Tavily API key** (free tier, 1,000 searches/month) — [tavily.com](https://tavily.com)
+
+---
+
+## Setup & Run
 
 ```bash
-npm install
+# 1. Clone the repo
+git clone <repo-url>
+cd Multi-tool-Agent
+
+# 2. Install dependencies
+npm install --ignore-scripts
+
+# 3. Add your API keys
 cp .env.example .env.local
-# Add ANTHROPIC_API_KEY and TAVILY_API_KEY to .env.local
+# Edit .env.local and fill in:
+#   ANTHROPIC_API_KEY=sk-ant-...
+#   TAVILY_API_KEY=tvly-...
+
+# 4. Start the dev server
 npm run dev
+
+# 5. Open the app
+open http://localhost:3000
 ```
+
+> **Note on `--ignore-scripts`:** Required to skip the `onnxruntime-node` native binary build, which is incompatible with some platforms. The app uses `onnxruntime-web` (WASM) automatically as a fallback and works correctly.
+
+---
+
+## Demo Queries
+
+Try these in the chat to exercise each tool:
+
+| Query | Tool used |
+|---|---|
+| "What's 75,000 times 0.02?" | Calculator |
+| "I have 80,000 Chase points — best way to use them for Europe?" | Knowledge base + Calculator |
+| "How do I transfer credit card points to an airline?" | Knowledge base |
+| "What's the difference between co-branded and general-purpose travel cards?" | Knowledge base |
+| "Are there any current transfer bonuses right now?" | Web search |
+| "Which hotel program has the best value for points?" | Knowledge base |
+
+---
+
+## Architecture
+
+```
+User → Next.js Chat UI (app/page.tsx)
+          ↓ POST /api/chat
+       API Route (app/api/chat/route.ts)
+          ↓
+       runAgent() (lib/agent.ts)
+          ↓ ReAct loop
+       Claude (claude-haiku-4-5)
+          ↓ picks a tool
+    ┌─────┬──────────┬─────────────────┐
+    │     │          │                 │
+calculator web_search  knowledge_base
+(mathjs) (Tavily)   (RAG over 5 docs)
+```
+
+**RAG knowledge base** loads five travel-points articles at first request, splits them into chunks (1000 chars, 200 overlap), embeds them with `Xenova/all-MiniLM-L6-v2` (local, no OpenAI key needed), and stores them in a `MemoryVectorStore`. Every RAG result includes the source URL and site name.
+
+**Structured logging** — every tool call emits a JSON log line to stdout:
+```json
+{
+  "timestamp": "2026-03-25T10:00:00Z",
+  "tool": "knowledge_base",
+  "input": "how to transfer Chase points",
+  "result": "...",
+  "sources": ["https://thepointsguy.com/..."]
+}
+```
+
+---
+
+## Project Docs
+
+- **Full spec:** [`docs/context.md`](docs/context.md)
+- **Product requirements:** [`PRD.md`](PRD.md)
+- **Phased roadmap:** [`ROADMAP.md`](ROADMAP.md)

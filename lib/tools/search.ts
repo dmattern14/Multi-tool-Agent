@@ -1,5 +1,6 @@
 import { DynamicTool } from "langchain/tools";
 import { TavilySearchResults } from "@langchain/community/tools/tavily_search";
+import { logToolCall } from "../logger";
 
 let tavilyTool: TavilySearchResults | null = null;
 
@@ -26,15 +27,20 @@ export const searchTool = new DynamicTool({
   func: async (input: string): Promise<string> => {
     const tool = getTavilyTool();
     if (!tool) {
-      console.warn("[web_search] TAVILY_API_KEY is not set — search unavailable");
-      return "Web search is unavailable: TAVILY_API_KEY is not configured. Please add it to .env.local.";
+      const result =
+        "Web search is unavailable: TAVILY_API_KEY is not configured. Please add it to .env.local.";
+      logToolCall({ tool: "web_search", input, result });
+      return result;
     }
+    let result: string;
     try {
-      const result = await tool.invoke(input);
-      return typeof result === "string" ? result : JSON.stringify(result);
+      const raw = await tool.invoke(input);
+      result = typeof raw === "string" ? raw : JSON.stringify(raw);
     } catch (err: unknown) {
       const message = err instanceof Error ? err.message : String(err);
-      return `Error performing web search: ${message}`;
+      result = `Error performing web search: ${message}`;
     }
+    logToolCall({ tool: "web_search", input, result });
+    return result;
   },
 });
