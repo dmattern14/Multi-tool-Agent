@@ -10,6 +10,9 @@ out/
 .env.local
 .env.*.local
 
+# TypeScript incremental (do not commit)
+*.tsbuildinfo
+
 # Debug / OS
 npm-debug.log*
 yarn-debug.log*

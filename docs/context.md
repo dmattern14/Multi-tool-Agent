@@ -1,5 +1,7 @@
 # context.md — Travel Points AI Agent
 
+**Entry point:** [`context.md`](../context.md) at the repo root points here for graders and tools that only look at top-level files.
+
 This file orients AI coding tools (Cursor, Claude, etc.) to this project. Read this before writing any code.
 
 **Autonomous / phased build:** Follow `.agent/README.md`, then execute `docs/phase-implementation/` phases **01 → 06** in order (`manifest.json` lists files and commit subjects).

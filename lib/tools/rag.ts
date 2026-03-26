@@ -16,7 +16,9 @@ export const ragTool = new DynamicTool({
       const results = await store.similaritySearch(query, 3);
 
       if (results.length === 0) {
-        return "No relevant results found in the knowledge base.";
+        const empty = "No relevant results found in the knowledge base.";
+        logToolCall({ tool: "knowledge_base", input: query, result: empty, sources: [] });
+        return empty;
       }
 
       const sources: string[] = [];
@@ -36,7 +38,9 @@ export const ragTool = new DynamicTool({
       return formatted;
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : String(err);
-      return `Error querying knowledge base: ${msg}`;
+      const result = `Error querying knowledge base: ${msg}`;
+      logToolCall({ tool: "knowledge_base", input: query, result, sources: [] });
+      return result;
     }
   },
 });

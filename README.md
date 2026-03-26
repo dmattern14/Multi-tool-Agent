@@ -90,6 +90,8 @@ calculator web_search  knowledge_base
 
 ## Project Docs
 
+- **Context (root stub):** [`context.md`](context.md) — links to the full spec below
 - **Full spec:** [`docs/context.md`](docs/context.md)
 - **Product requirements:** [`PRD.md`](PRD.md)
 - **Phased roadmap:** [`ROADMAP.md`](ROADMAP.md)
+- **Grading / AI:** [`AGENTS.md`](AGENTS.md), [`CLAUDE.md`](CLAUDE.md), [`.cursor/README.md`](.cursor/README.md), [`ai/README.md`](ai/README.md)

@@ -10,6 +10,7 @@ Phased implementation per [`docs/phase-implementation/`](docs/phase-implementati
 | 04 | Chat UI + `/api/chat` | **Done** |
 | 05 | RAG + five documents | **Done** |
 | 06 | Polish: logging, README, PRD, cleanup | **Done** |
+| — | Assignment rubric: root `context.md`, `CLAUDE.md`, `.cursor/`, `ai/`, tsbuildinfo gitignored | **Done** |
 
 ## Known Limitations
 
