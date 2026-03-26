@@ -12,8 +12,10 @@
     "lint": "next lint"
   },
   "dependencies": {
+    "@huggingface/transformers": "^3.8.1",
     "@langchain/anthropic": "^0.3.26",
     "@langchain/community": "^0.3.47",
+    "cheerio": "^1.2.0",
     "langchain": "^0.3.27",
     "mathjs": "^14.0.1",
     "next": "^15.2.4",

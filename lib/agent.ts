@@ -4,6 +4,7 @@ import { BufferMemory, ChatMessageHistory } from "langchain/memory";
 import { PromptTemplate } from "@langchain/core/prompts";
 import { calculatorTool } from "./tools/calculator";
 import { searchTool } from "./tools/search";
+import { ragTool } from "./tools/rag";
 import { logToolCall } from "./logger";
 
 // ---------------------------------------------------------------------------
@@ -12,7 +13,7 @@ import { logToolCall } from "./logger";
 
 const REACT_TEMPLATE = `You are a helpful travel rewards assistant. You help users maximize credit card points and miles for travel. You can answer questions about point valuations, transfer partners, award availability, and redemption strategies.
 
-Use the calculator tool for any math (e.g. point valuations, dollar values). Use web_search for current offers, transfer bonuses, or information that may have changed recently.
+Use the calculator tool for any math (e.g. point valuations, dollar values). Use knowledge_base for foundational questions about earning, redeeming, transferring, or valuing points. Use web_search for current offers, transfer bonuses, or information that may have changed recently.
 
 You have access to the following tools:
 
@@ -60,7 +61,7 @@ function getMemory(sessionId: string): BufferMemory {
 // LLM + tools
 // ---------------------------------------------------------------------------
 
-const tools = [calculatorTool, searchTool];
+const tools = [calculatorTool, searchTool, ragTool];
 
 function buildLLM() {
   return new ChatAnthropic({

@@ -8,7 +8,7 @@ Phased implementation per [`docs/phase-implementation/`](docs/phase-implementati
 | 02 | Calculator + web search tools | **Done** |
 | 03 | ReAct agent + memory | **Done** |
 | 04 | Chat UI + `/api/chat` | **Done** |
-| 05 | RAG + five documents | Pending |
+| 05 | RAG + five documents | **Done** |
 | 06 | Polish: logging, README, PRD, cleanup | Pending |
 
 ## Notes
