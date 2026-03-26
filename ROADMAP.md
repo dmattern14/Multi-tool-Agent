@@ -6,7 +6,7 @@ Phased implementation per [`docs/phase-implementation/`](docs/phase-implementati
 |-------|-------------|--------|
 | 01 | Setup: Next.js, deps, repo infra | **Done** |
 | 02 | Calculator + web search tools | **Done** |
-| 03 | ReAct agent + memory | Pending |
+| 03 | ReAct agent + memory | **Done** |
 | 04 | Chat UI + `/api/chat` | Pending |
 | 05 | RAG + five documents | Pending |
 | 06 | Polish: logging, README, PRD, cleanup | Pending |
