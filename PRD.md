@@ -4,6 +4,8 @@
 **Course:** BYU IS Agentic Development (Dev Units 7 & 8)  
 **Delivery:** Individual assignment — GitHub repo + 2-minute demo video
 
+This PRD matches the course project: a **multi-tool chatbot agent** built with **LangChain.js** using the **ReAct** loop, with a **calculator** tool, **Tavily** web search, **RAG** over five real documents (with source attribution), **conversation memory**, and a **web UI** (Next.js chat page).
+
 ---
 
 ## Problem Statement

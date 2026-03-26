@@ -88,6 +88,22 @@ calculator web_search  knowledge_base
 
 ---
 
+## Assignment checklist (course rubric)
+
+| Requirement | Where |
+|-------------|--------|
+| `context.md` + full spec | [`context.md`](context.md) → [`docs/context.md`](docs/context.md) |
+| PRD (agent, tools, problem) | [`PRD.md`](PRD.md) |
+| Roadmap with progress | [`ROADMAP.md`](ROADMAP.md) |
+| `.gitignore` (secrets, `node_modules`, `.next`; **not** ignoring `.cursor/`, `CLAUDE.md`, `ai/`) | [`.gitignore`](.gitignore) |
+| Structured logging (tool, args, result; sources when applicable) | Server stdout — see [`lib/logger.ts`](lib/logger.ts) |
+| Incremental git history (5+ meaningful commits) | `git log` — setup → tools → agent → UI → RAG → polish (+ fix/chore as needed) |
+| README (what / how to run) | This file |
+
+After a **force-pushed** history rewrite, use `git push --force-with-lease` if your remote was behind.
+
+---
+
 ## Project Docs
 
 - **Context (root stub):** [`context.md`](context.md) — links to the full spec below
