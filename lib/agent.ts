@@ -5,7 +5,6 @@ import { PromptTemplate } from "@langchain/core/prompts";
 import { calculatorTool } from "./tools/calculator";
 import { searchTool } from "./tools/search";
 import { ragTool } from "./tools/rag";
-import { logToolCall } from "./logger";
 
 // ---------------------------------------------------------------------------
 // Prompt
@@ -65,7 +64,7 @@ const tools = [calculatorTool, searchTool, ragTool];
 
 function buildLLM() {
   return new ChatAnthropic({
-    model: "claude-3-5-haiku-20241022",
+    model: "claude-haiku-4-5-20251001",
     temperature: 0,
     apiKey: process.env.ANTHROPIC_API_KEY,
   });
@@ -104,18 +103,6 @@ export async function runAgent({
     handleParsingErrors:
       "Please re-read the instructions and provide a valid response in the required format.",
   });
-
-  // Wrap each tool to add structured logging
-  const wrappedTools = tools.map((tool) => {
-    const originalFunc = tool.func.bind(tool);
-    tool.func = async (toolInput: string) => {
-      const result = await originalFunc(toolInput);
-      logToolCall({ tool: tool.name, input: toolInput, result: String(result) });
-      return result;
-    };
-    return tool;
-  });
-  executor.tools = wrappedTools;
 
   const result = await executor.invoke({ input });
 
